@@ -20,11 +20,14 @@ ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
     PORT=3000 \
     HOSTNAME=0.0.0.0
-# Remove build-time tools that Next's standalone runtime does not need. This
-# shrinks the attack surface (npm bundles its own transitive deps like
+# Pull Alpine security updates for packages baked into the base image
+# (e.g. busybox); the CI Trivy gate fails on HIGH/CRITICAL with a fix out.
+# Also remove build-time tools that Next's standalone runtime does not need:
+# this shrinks the attack surface (npm bundles its own transitive deps like
 # picomatch that Trivy otherwise flags on every scan) and aligns with the
 # "runtime image should only contain what runs" rule.
-RUN rm -rf \
+RUN apk upgrade --no-cache \
+    && rm -rf \
     /usr/local/lib/node_modules/npm \
     /usr/local/lib/node_modules/corepack \
     /usr/local/bin/npm \
