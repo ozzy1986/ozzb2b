@@ -86,7 +86,7 @@ export default async function HomePage() {
           <Link href="/request" className="btn btn-primary btn-lg">
             Оставить заявку
           </Link>
-          <Link href="/providers?country=RU" className="btn btn-ghost btn-lg">
+          <Link href="/providers" className="btn btn-ghost btn-lg">
             Смотреть компании →
           </Link>
         </div>
@@ -131,7 +131,7 @@ export default async function HomePage() {
           {topCategories.map((c) => (
             <Link
               key={c.id}
-              href={`/providers?country=RU&category=${encodeURIComponent(c.slug)}`}
+              href={`/providers?category=${encodeURIComponent(c.slug)}`}
               className="card"
             >
               <h3>{trCategory(c.slug, c.name)}</h3>
@@ -187,7 +187,7 @@ export default async function HomePage() {
           </div>
         )}
         <div className="section-more">
-          <Link href="/providers?country=RU" className="btn btn-ghost">
+          <Link href="/providers" className="btn btn-ghost">
             Все компании →
           </Link>
         </div>

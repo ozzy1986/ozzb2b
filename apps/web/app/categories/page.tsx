@@ -9,6 +9,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Категории',
   description: 'Категории услуг для бизнеса в России: ИТ, бухгалтерия, юристы, маркетинг, HR.',
+  alternates: { canonical: '/categories' },
 };
 
 export default async function CategoriesPage() {
@@ -28,7 +29,7 @@ export default async function CategoriesPage() {
           {roots.map((c) => (
             <section key={c.id} className="card">
               <h3>
-                <Link href={`/providers?country=RU&category=${c.slug}`}>
+                <Link href={`/providers?category=${encodeURIComponent(c.slug)}`}>
                   {trCategory(c.slug, c.name)}
                 </Link>
               </h3>
@@ -39,7 +40,7 @@ export default async function CategoriesPage() {
                 {c.children.map((child) => (
                   <Link
                     key={child.id}
-                    href={`/providers?country=RU&category=${child.slug}`}
+                    href={`/providers?category=${encodeURIComponent(child.slug)}`}
                     className="chip"
                   >
                     {trCategory(child.slug, child.name)}

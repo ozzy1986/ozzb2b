@@ -5,6 +5,7 @@ import { RegisterForm } from '@/components/RegisterForm';
 export const metadata: Metadata = {
   title: 'Регистрация',
   description: 'Создать аккаунт ozzb2b.',
+  robots: { index: false, follow: false },
 };
 
 export default function RegisterPage() {

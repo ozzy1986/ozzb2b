@@ -9,6 +9,7 @@ import { Breadcrumbs, type Crumb } from '@/components/Breadcrumbs';
 export const metadata: Metadata = {
   title: 'Подтвердить владение',
   description: 'Подтвердите, что вы владелец карточки компании, через meta-тег на сайте.',
+  robots: { index: false, follow: false },
 };
 
 type RouteParams = Promise<{ slug: string }>;

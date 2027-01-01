@@ -5,6 +5,7 @@ import { LoginForm } from '@/components/LoginForm';
 export const metadata: Metadata = {
   title: 'Вход',
   description: 'Вход в аккаунт ozzb2b.',
+  robots: { index: false, follow: false },
 };
 
 export default function LoginPage() {

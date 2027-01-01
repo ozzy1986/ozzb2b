@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Оставить заявку',
   description:
     'Опишите задачу — мы подберём бухгалтеров, юристов и IT-подрядчиков, которые подходят именно вам. Бесплатно.',
+  alternates: { canonical: '/request' },
 };
 
 export const dynamic = 'force-dynamic';

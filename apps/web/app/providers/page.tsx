@@ -180,7 +180,7 @@ export default async function ProvidersPage({
           <div className="filters-head">
             <strong>Фильтры</strong>
             {activeFilters > 0 ? (
-              <Link className="filter-clear" href="/providers?country=RU">
+              <Link className="filter-clear" href="/providers">
                 Сбросить ({activeFilters})
               </Link>
             ) : null}

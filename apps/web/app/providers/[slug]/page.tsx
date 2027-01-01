@@ -85,15 +85,15 @@ export default async function ProviderDetailPage({ params }: { params: RoutePara
     ? `Другие бухгалтерии для селлеров ${CITY_GEO[cityPage].prepositional}`
     : 'Другие бухгалтерии для селлеров маркетплейсов';
   const categoryHref = (slug: string) =>
-    slug === NICHE.category ? nicheHref : `/providers?country=RU&category=${slug}`;
+    slug === NICHE.category ? nicheHref : `/providers?category=${encodeURIComponent(slug)}`;
   const crumbs: Crumb[] = [
     { label: 'Главная', href: '/' },
-    { label: 'Компании', href: '/providers?country=RU' },
+    { label: 'Компании', href: '/providers' },
     ...(breadcrumbCategory
       ? [
           {
             label: trCategory(breadcrumbCategory.slug, breadcrumbCategory.name),
-            href: `/providers?country=RU&category=${breadcrumbCategory.slug}`,
+            href: `/providers?category=${encodeURIComponent(breadcrumbCategory.slug)}`,
           },
         ]
       : []),
@@ -124,7 +124,7 @@ export default async function ProviderDetailPage({ params }: { params: RoutePara
           </div>
         </div>
         <div>
-          <Link href="/providers?country=RU" className="chip">
+          <Link href="/providers" className="chip">
             ← К списку компаний
           </Link>
         </div>
@@ -140,7 +140,7 @@ export default async function ProviderDetailPage({ params }: { params: RoutePara
             <h2>Основные направления</h2>
             <div className="chips">
               {mainCategories.map((c) => (
-                <Link key={c.id} href={`/providers?country=RU&category=${c.slug}`} className="chip">
+                <Link key={c.id} href={`/providers?category=${encodeURIComponent(c.slug)}`} className="chip">
                   {trCategory(c.slug, c.name)}
                 </Link>
               ))}
